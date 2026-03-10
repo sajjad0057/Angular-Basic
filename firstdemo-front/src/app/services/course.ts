@@ -1,20 +1,43 @@
 import { Injectable } from '@angular/core';
 import { ICourse } from '../data/ICourse';
 import { Course } from '../data/Course';
+import { Observable,  of } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root',
 })
 
 export class CourseService{
-  constructor() { }
 
-  getCourses() : ICourse[] {
-    return [
-      new Course({ name: 'Angular', fees: 1000 }),
-      new Course({ name: 'React', fees: 1200 }),
-      new Course({ name: 'Vue', fees: 900 })  
-    ];
-  }
+  private tokenUrl : string = "/api/token";
+  private dataUrl: string = "/api/course"
+  private username: string = "sajjad.ice.pust@gmail.com";
+  private password: string = "Sajjad1234#";
+
+  constructor(private http: HttpClient) { }
+
+  getToken() : Observable<string>{
+    let token = this.http.get(this.tokenUrl +
+      `?email=${this.username}&password=${this.password}`,
+        {
+          headers: {'Accept':'text/html, application/xhtml+xml, */*','Content-Type':'application/x-www-form-urlencoded'},
+          responseType: 'text'
+        },
+      );
+      
+      
+      return token;
+    }
+
+
+    getCourses(token: string) : Observable<ICourse[]>{
+
+      return this.http.get<ICourse[]>(this.dataUrl,
+        {
+          headers: {'Authorization':`Bearer ${token}`}
+        },
+      );
+    } 
 
 }

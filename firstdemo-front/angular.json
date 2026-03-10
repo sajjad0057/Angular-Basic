@@ -55,6 +55,10 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "buildTarget": "firstdemo-front:build",
+            "proxyConfig": "proxy.conf.json"
+          },  
           "configurations": {
             "production": {
               "buildTarget": "firstdemo-front:build:production"
