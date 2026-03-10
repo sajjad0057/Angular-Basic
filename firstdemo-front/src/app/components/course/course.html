@@ -1,0 +1,8 @@
+<p>courses - </p>
+<hr>
+
+@for (c of Courses; track c.name) {
+  <div>{{c.name}} {{c.fees}}</div>
+} @empty {
+  <div>No courses available.</div>
+}
