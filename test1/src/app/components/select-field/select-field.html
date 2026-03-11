@@ -1,0 +1,24 @@
+<div class="mb-3">
+  <label class="form-label fw-bold">
+    {{ label() }}
+    @if (required()) { <span class="text-danger">*</span> }
+  </label>
+
+  <select
+    class="form-select"
+    [class.is-invalid]="isTouched && isInvalid"
+    [class.is-valid]="isTouched && !isInvalid"
+    [(ngModel)]="value"
+    (blur)="onTouch()"
+    name="select"
+  >
+    <option value="">-- বেছে নাও --</option>
+    @for (opt of options(); track opt.value) {
+      <option [value]="opt.value">{{ opt.label }}</option>
+    }
+  </select>
+
+  @if (isTouched && isInvalid) {
+    <div class="invalid-feedback">{{ label() }} বেছে নেওয়া আবশ্যক! ⚠️</div>
+  }
+</div>

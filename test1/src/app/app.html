@@ -1,0 +1,79 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <h2 class="mb-4 text-center">📋 Registration Form</h2>
+
+      <div class="card p-4 shadow">
+
+        <!-- ✅ Reusable Input গুলো ব্যবহার করছি -->
+        <app-input-field
+          label="নাম"
+          placeholder="তোমার নাম লেখো"
+          [required]="true"
+          [minlength]="3"
+          [(value)]="name"
+        />
+
+        <app-input-field
+          label="ইমেইল"
+          type="email"
+          placeholder="তোমার ইমেইল লেখো"
+          [required]="true"
+          [(value)]="email"
+        />
+
+        <app-input-field
+          label="ফোন নম্বর"
+          type="tel"
+          placeholder="01XXXXXXXXX"
+          [required]="true"
+          [minlength]="11"
+          [(value)]="phone"
+        />
+
+        <!-- ✅ Reusable Select -->
+        <app-select-field
+          label="শহর"
+          [options]="cityOptions"
+          [required]="true"
+          [(value)]="city"
+        />
+
+        <!-- Submit Button -->
+        <button
+          class="btn btn-primary w-100 mt-2"
+          (click)="onSubmit()"
+        >
+          Submit করো ✅
+        </button>
+      </div>
+
+      <!-- Result -->
+      @if (submittedData()) {
+        <div class="alert alert-success mt-4">
+          <h5>✅ Registration সফল!</h5>
+          <p><strong>নাম:</strong> {{ submittedData().name }}</p>
+          <p><strong>ইমেইল:</strong> {{ submittedData().email }}</p>
+          <p><strong>ফোন:</strong> {{ submittedData().phone }}</p>
+          <p><strong>শহর:</strong> {{ submittedData().city }}</p>
+        </div>
+      }
+
+    </div>
+  </div>
+</div>
+```
+
+---
+
+## কীভাবে কাজ করে? সহজ ছবিতে 👇
+```
+AppComponent
+    │
+    │  [(value)]="name"   ← দুইদিকে data যায়
+    │
+    └──► InputFieldComponent
+              │
+              │  ngModel দিয়ে input handle করে
+              │  validation নিজে করে
+              └──► Parent-কে updated value দেয়

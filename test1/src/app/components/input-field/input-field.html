@@ -1,0 +1,24 @@
+<div class="mb-3">
+  <label class="form-label fw-bold">
+    {{ label() }}
+    @if (required()) { <span class="text-danger">*</span> }
+  </label>
+
+  <input
+    [type]="type()"
+    class="form-control"
+    [class.is-invalid]="isTouched && isInvalid"
+    [class.is-valid]="isTouched && !isInvalid"
+    [placeholder]="placeholder()"
+    [(ngModel)]="value"
+    (blur)="onTouch()"
+    name="field"
+  />
+
+  @if (isTouched && required() && !value()) {
+    <div class="invalid-feedback">{{ label() }} দেওয়া আবশ্যক! ⚠️</div>
+  }
+  @if (isTouched && minlength() > 0 && value().length < minlength() && value().length > 0) {
+    <div class="invalid-feedback">কমপক্ষে {{ minlength() }} অক্ষর দাও! ⚠️</div>
+  }
+</div>
